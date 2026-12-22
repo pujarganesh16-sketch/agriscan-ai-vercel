@@ -1,0 +1,32 @@
+AGRISCAN AI — VERCEL DEPLOYMENT
+
+IMPORTANT: Keep your current Render repository/deployment as the rollback copy.
+Do NOT replace app.py on the current agriscan-ai/main branch yet, because Render is connected to it.
+
+1. Create a separate GitHub repository named agriscan-ai-vercel.
+2. Extract this ZIP and upload ALL files at the repository root:
+   app.py
+   index.html
+   requirements.txt
+   vercel.json
+   .python-version
+   agriscan_model.keras
+   class_labels.json
+3. In Vercel, choose Add New → Project and import the new agriscan-ai-vercel repository.
+4. Root Directory: ./
+5. Framework: FastAPI (or automatic detection).
+6. Add Production environment variables:
+   DATABASE_URL = your Neon PostgreSQL pooled connection URL
+   SESSION_SECRET = a newly generated random secret
+   VERCEL_SUPPORT_LARGE_FUNCTIONS = 1 (for eligible projects)
+7. Ensure Fluid Compute is enabled. Large Functions are in public beta and require eligibility.
+8. Deploy.
+
+Test after deployment:
+   https://YOUR-AGRI-VERCEL-DOMAIN/api/health
+   https://YOUR-AGRI-VERCEL-DOMAIN/api/classes
+   https://YOUR-AGRI-VERCEL-DOMAIN/
+
+Then upload a clear leaf image and test prediction, PDF report, batch scan, history and My Garden.
+
+The old Render app must remain live until every required workflow has passed on Vercel.

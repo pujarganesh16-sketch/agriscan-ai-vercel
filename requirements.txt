@@ -1,0 +1,9 @@
+fastapi>=0.115,<1.0
+python-multipart>=0.0.20,<1.0
+numpy>=1.26,<2.2
+pillow>=10.0
+# CPU-only TensorFlow reduces the install footprint compared with tensorflow.
+tensorflow-cpu==2.19.0
+keras==3.13.2
+psycopg[binary]>=3.2,<4
+reportlab>=4.0,<5

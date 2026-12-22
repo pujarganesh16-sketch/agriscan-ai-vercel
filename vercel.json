@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "functions": {
+    "app.py": {
+      "maxDuration": 300,
+      "includeFiles": "{agriscan_model.keras,class_labels.json,index.html}",
+      "excludeFiles": "{tests/**,**/*.zip,**/*.ipynb}"
+    }
+  }
+}
