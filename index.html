@@ -176,6 +176,96 @@ input[type="date"]{color-scheme:light}input[type="checkbox"]{accent-color:#1F6F4
 @media(max-width:920px){.sidebar{box-shadow:18px 0 44px rgba(20,50,28,.16)}.topbar{background:rgba(255,255,255,.95)}.scan-grid{grid-template-columns:1fr}.result-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:640px){.content{padding:15px 13px 35px}.hero{border-radius:16px;padding:19px 18px}.hero h1{font-size:26px}.hero p{font-size:11px}.hero-side{margin-top:13px}.card{padding:15px}.result-hero-grid{grid-template-columns:1fr}.evidence-image{height:215px}.verdict-card{padding:15px}.verdict-score-row{margin:14px 0 12px}.prediction-layout{grid-template-columns:1fr}.diagnostic-summary{grid-template-columns:1fr 1fr}.result-quick-actions .btn{flex:1}.action-first .care-grid{grid-template-columns:1fr}.report-context{align-items:flex-start}.result-banner{background:#fff}}
 @media(prefers-reduced-motion:reduce){.card,.nav button,.btn{transition:none!important}.view{animation:none!important}}
+
+
+/* Interaction polish — clear botanical-green hover and arrow motion. */
+:root{
+  --green-hover:#185A3C;
+  --green-hover-soft:#E2F1E5;
+  --green-hover-border:#AFCFB5;
+}
+.btn{
+  position:relative;
+  transform:translateY(0);
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,
+             box-shadow .18s ease,transform .18s ease;
+}
+.btn-primary:hover:not(:disabled){
+  background:var(--green-hover);
+  color:#fff;
+  border-color:var(--green-hover);
+  box-shadow:0 8px 18px rgba(31,111,74,.22),0 0 0 3px rgba(31,111,74,.08);
+  transform:translateY(-2px);
+}
+.btn-secondary:hover:not(:disabled){
+  background:#1F6F4A;
+  border-color:#1F6F4A;
+  color:#fff;
+  box-shadow:0 6px 15px rgba(31,111,74,.16);
+  transform:translateY(-1px);
+}
+.btn-ghost:hover:not(:disabled){
+  background:var(--green-hover-soft);
+  border-color:var(--green-hover-border);
+  color:#174d34;
+  box-shadow:0 4px 11px rgba(31,111,74,.08);
+  transform:translateY(-1px);
+}
+.btn-danger:hover:not(:disabled){
+  background:#F7E1DE;
+  border-color:#DDA9A2;
+  color:#8E2F25;
+  transform:translateY(-1px);
+}
+.btn-arrow{
+  display:inline-block;
+  margin-left:2px;
+  transition:transform .2s cubic-bezier(.2,.75,.25,1);
+  will-change:transform;
+}
+#analyzeBtn:hover:not(:disabled) .btn-arrow,
+#analyzeBtn:focus-visible:not(:disabled) .btn-arrow{
+  transform:translateX(5px);
+}
+.icon-btn{
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,
+             box-shadow .18s ease,transform .18s ease;
+}
+.icon-btn:hover:not(:disabled){
+  background:#1F6F4A;
+  border-color:#1F6F4A;
+  color:#fff;
+  box-shadow:0 5px 13px rgba(31,111,74,.18);
+  transform:translateY(-1px);
+}
+.nav button:focus-visible,
+.btn:focus-visible,
+.icon-btn:focus-visible{
+  outline:3px solid rgba(31,111,74,.28);
+  outline-offset:3px;
+}
+.nav button:hover:not(.active){
+  background:#EAF6EE;
+  border-color:#D5E7D8;
+  color:#174d34;
+}
+.upload{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.upload:hover,.upload.drag{
+  background:#EDF7EE;
+  border-color:#1F6F4A;
+  box-shadow:0 0 0 4px rgba(31,111,74,.07),0 12px 25px rgba(31,111,74,.08);
+  transform:translateY(-2px);
+}
+@media(hover:none){
+  .btn-primary:active:not(:disabled),.btn-secondary:active:not(:disabled),
+  .btn-ghost:active:not(:disabled),.icon-btn:active:not(:disabled){
+    background:#1F6F4A;color:#fff;border-color:#1F6F4A;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.btn-arrow,.icon-btn,.nav button,.upload{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -213,7 +303,7 @@ input[type="date"]{color-scheme:light}input[type="checkbox"]{accent-color:#1F6F4
           <div class="upload" id="dropzone" role="button" tabindex="0" aria-label="Choose a leaf photograph"><div class="upload-inner"><div class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></div><strong>Drop a leaf photograph here</strong><span>or select an image from your device</span><div class="format">JPG · PNG · WEBP · automatically resized before upload</div></div></div>
           <div class="preview" id="previewWrap"><img id="preview" alt="Selected plant leaf"><div class="preview-tools"><span id="previewName">Selected photograph</span><button class="btn btn-ghost" id="clearImage" type="button">Remove image</button></div></div>
           <label class="toggle-line"><input type="checkbox" id="withGradcam"><span><strong style="color:#526b59">Generate model attention overlay</strong><br><span class="muted">Optional visual aid · takes longer and may not be available for every model layer.</span></span></label>
-          <div class="action-row"><button class="btn btn-primary btn-block" id="analyzeBtn" disabled>Analyse leaf <span>→</span></button><button class="btn btn-secondary" id="qualityBtn" disabled>Photo check</button></div>
+          <div class="action-row"><button class="btn btn-primary btn-block" id="analyzeBtn" disabled>Analyse leaf <span class="btn-arrow" aria-hidden="true">→</span></button><button class="btn btn-secondary" id="qualityBtn" disabled>Photo check</button></div>
           <div class="progress" id="scanProgress"><div class="progress-head"><strong id="progressTitle">Preparing your image</strong><span id="progressPct">Step 1 of 3</span></div><div class="progress-track"><i></i></div><div class="progress-step" id="progressDetail">Resizing the photograph for efficient transfer.</div></div>
           <div class="status" id="scanStatus" role="status" aria-live="polite"></div>
           <div class="quality-panel" id="qualityPanel"></div>
