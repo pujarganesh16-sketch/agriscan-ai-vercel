@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07130d">
+<meta name="theme-color" content="#F6F8F5">
 <meta name="description" content="AgriScan AI — a thoughtful plant-health screening workspace with visual model outputs, photo diagnostics and field records.">
 <title>AgriScan AI — Field Intelligence</title>
 <style>
@@ -16,96 +16,166 @@
 @media(max-width:640px){.content{padding:17px 13px 38px}.topbar{height:60px;padding:0 13px}.crumb{font-size:9px}.service-pill{font-size:9px;padding:6px 8px}.hero{display:block;padding:22px 20px;margin-bottom:20px;border-radius:18px}.hero h1{font-size:27px}.hero p{font-size:11px}.hero-side{margin-top:18px;display:inline-block;min-width:0}.section-head{align-items:flex-start;flex-direction:column}.section-tools{width:100%}.card{padding:15px;border-radius:15px}.result-banner{padding:13px}.result-banner h3{font-size:16px}.score-ring{width:72px;height:72px;flex-basis:72px}.score-ring b{font-size:14px}.result-columns,.two-col{grid-template-columns:1fr}.result-stats{grid-template-columns:repeat(2,1fr)}.quality-grid{grid-template-columns:repeat(2,1fr)}.care-grid{grid-template-columns:1fr}.photo-viz img{height:130px}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:12px}.stat .value{font-size:20px}.guide-grid{grid-template-columns:1fr}.three-col{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.chart-row{grid-template-columns:85px 1fr 23px}.toolbar .field{min-width:100%}.action-row .btn{flex:1}.upload{min-height:185px}.preview img{height:210px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-/* AgriScan AI — Forest Night theme. Presentation-only override; API and model behaviour unchanged. */
+/* AgriScan AI — Daylight Field UI. Presentation-only: API routes and model behaviour stay unchanged. */
 :root{
-  color-scheme:dark;
-  --bg:#07120d;--paper:#0e1d14;--paper-soft:#11251a;--ink:#e8f4eb;--ink-2:#c6dccd;
-  --muted:#8fa999;--line:#203b2b;--line-2:#31513b;--green:#35cf7d;--green-2:#55e18f;
-  --green-dark:#0d3b25;--mint:#102b1c;--mint-2:#0d2116;--gold:#e8bd67;--gold-bg:#302615;
-  --red:#ff8b82;--red-bg:#321b1a;--blue:#8bb9d7;
-  --shadow:0 2px 8px rgba(0,0,0,.16),0 20px 52px rgba(0,0,0,.20);
-  --r:19px;--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color-scheme:light;
+  --bg:#F6F8F5;--paper:#FFFFFF;--paper-soft:#EEF2EC;--ink:#142119;--ink-2:#4B5D52;
+  --muted:#6B7D72;--line:#D5DDD2;--line-2:#c7d2c6;--green:#1F6F4A;--green-2:#2e8659;--green-dark:#174d34;
+  --mint:#EAF6EE;--mint-2:#f2f8f3;--gold:#9A5B00;--gold-bg:#FEF4E2;
+  --red:#A63A2B;--red-bg:#FDECE9;--blue:#557b99;
+  --shadow:0 2px 8px rgba(27,54,35,.035),0 14px 36px rgba(27,54,35,.055);
+  --r:18px;--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-html{background:var(--bg);scroll-padding-top:84px}
-body{background:radial-gradient(ellipse at 82% 4%,rgba(27,111,64,.12),transparent 31%),radial-gradient(ellipse at 14% 32%,rgba(20,82,49,.10),transparent 33%),var(--bg);color:var(--ink);font-size:14px}
-::selection{background:rgba(53,207,125,.28);color:#f4fff7}
-::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#08150e}::-webkit-scrollbar-thumb{background:#294b35;border:2px solid #08150e;border-radius:20px}::-webkit-scrollbar-thumb:hover{background:#3e7650}
-a{color:#70e49a}a:hover{color:#a0f5bb}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(75,224,136,.35);outline-offset:3px}
+html{background:var(--bg);scroll-padding-top:86px}
+body{background:var(--bg);color:var(--ink);font-size:14px}
+::selection{background:#d7eadb;color:#142119}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#edf1eb}::-webkit-scrollbar-thumb{background:#bdcbbd;border:2px solid #edf1eb;border-radius:20px}::-webkit-scrollbar-thumb:hover{background:#9fb5a1}
+a{color:var(--green)}a:hover{color:#174d34}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(31,111,74,.24);outline-offset:3px}
 .app{background:transparent}
-.sidebar{background:linear-gradient(180deg,#0a1911 0%,#08150e 100%);border-right:1px solid #1d3828;box-shadow:12px 0 42px rgba(0,0,0,.10)}
-.brand{padding-bottom:29px}.brand-mark{background:linear-gradient(145deg,#43e58e,#16864b 72%,#0d5733);color:#f5fff8;box-shadow:0 9px 24px rgba(38,197,108,.22),inset 0 1px 0 rgba(255,255,255,.18)}
-.brand-name{color:#e8f7ec;letter-spacing:-.7px}.brand-sub{color:#779886}
-.nav-caption{color:#648171;letter-spacing:1.55px}
-.nav button{color:#9bb5a4;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s,transform .2s}
-.nav button svg{opacity:.9}.nav button:hover{background:#12291b;border-color:#244832;color:#dcf7e5;transform:translateX(2px)}
-.nav button.active{background:linear-gradient(100deg,rgba(44,193,108,.18),rgba(44,193,108,.07));border-color:rgba(60,194,112,.20);color:#a9f3c1;box-shadow:inset 3px 0 0 #47df88,0 5px 15px rgba(0,0,0,.10)}
-.side-note{background:linear-gradient(145deg,#10271a,#0d1d14);border:1px solid #294a34;box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
-.side-note strong{color:#bfe8cb}.side-note p{color:#8aa391}.side-foot{color:#627f6d}
+.sidebar{background:#fff;border-right:1px solid var(--line);box-shadow:8px 0 28px rgba(25,55,35,.025)}
+.brand{padding-bottom:27px}.brand-mark{background:linear-gradient(145deg,#2c8558,#165338);box-shadow:0 7px 17px rgba(31,111,74,.18)}
+.brand-name{color:#142119}.brand-sub{color:#718276}
+.nav-caption{color:#829087}.nav button{color:#526257;border:1px solid transparent;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.nav button:hover{background:#f2f6f1;border-color:#e2e9df;color:#174d34;transform:translateX(1px)}
+.nav button.active{background:#EAF6EE;border-color:#d8e8db;color:#174d34;box-shadow:inset 3px 0 0 #1F6F4A}
+.side-note{background:linear-gradient(145deg,#f2f7f1,#fff);border:1px solid var(--line);box-shadow:none}
+.side-note strong{color:#31543c}.side-note p,.side-foot{color:#718276}
 .main{background:transparent;min-width:0}
-.topbar{background:rgba(8,22,14,.84);border-bottom:1px solid rgba(38,67,48,.82);backdrop-filter:blur(18px);box-shadow:0 8px 30px rgba(0,0,0,.08)}
-.crumb{color:#7f9b89}.crumb strong{color:#d6ebdc}.top-right{gap:10px}
-.service-pill{background:#102519;border-color:#294a34;color:#a6c1ae;box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
-.service-dot{background:#49df8b;box-shadow:0 0 0 3px rgba(73,223,139,.12),0 0 14px rgba(73,223,139,.35)}
-.icon-btn{background:#102318;border-color:#294a34;color:#a6c5b0}.icon-btn:hover{background:#173522;color:#e4f8ea;border-color:#3b7650}
-.content{max-width:1520px;padding-top:32px}
-.hero{background:radial-gradient(circle at 82% 22%,rgba(70,216,126,.15),transparent 27%),linear-gradient(118deg,#102e1d 0%,#0c2417 48%,#102a1b 100%);border:1px solid #2c5639;box-shadow:0 18px 55px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.045);padding:34px 36px}
-.hero:before,.hero:after{border-color:rgba(89,224,139,.11)}.hero:before{box-shadow:0 0 0 35px rgba(72,205,121,.035),0 0 0 75px rgba(72,205,121,.025)}
-.eyebrow{color:#65e49a;letter-spacing:1.85px}.hero h1{color:#effff3;text-shadow:0 3px 22px rgba(0,0,0,.18)}.hero p{color:#aec9b6;line-height:1.75}
-.hero-side{background:rgba(5,20,12,.44);border:1px solid rgba(112,205,140,.23);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.hero-side .big{color:#aaf4c0}.hero-side small{color:#8eaf99;line-height:1.55}
-.section-head{margin:28px 0 16px}.section-head h2{color:#e4f5e9;font-size:22px;letter-spacing:-.8px}.section-head p{color:#8ca696;line-height:1.6}
-.badge{background:rgba(43,178,99,.12);color:#9ee9b7;border:1px solid rgba(64,191,112,.22);letter-spacing:.3px}
-.card{background:linear-gradient(155deg,rgba(17,37,25,.98),rgba(12,28,18,.98));border:1px solid #203d2b;border-radius:20px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.025);padding:21px;transition:border-color .2s,box-shadow .2s,transform .2s}
-.card:hover{border-color:#2c5539;box-shadow:0 8px 26px rgba(0,0,0,.17),0 22px 58px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.03)}
-.card h3{color:#dff2e5;font-size:14px}.card-sub{color:#829c8a;line-height:1.65}
-.field label{color:#b3cdbb}.field input,.field select,.field textarea{background:#09170f;border:1px solid #294633;color:#e2f2e7;box-shadow:inset 0 1px 2px rgba(0,0,0,.18);border-radius:11px}
-.field input::placeholder,.field textarea::placeholder{color:#627e6b}.field input:focus,.field select:focus,.field textarea:focus{border-color:#4cc77d;box-shadow:0 0 0 3px rgba(53,207,125,.12)}
-.field select option{background:#0e2116;color:#e7f4eb}
-.muted{color:#829b8a}
-.upload{background:radial-gradient(circle at 50% 10%,rgba(49,170,93,.10),transparent 48%),linear-gradient(180deg,#0b1c12,#0d2116);border:1.5px dashed #3b6849;min-height:224px}
-.upload:hover,.upload.drag{background:radial-gradient(circle at 50% 10%,rgba(62,214,120,.16),transparent 55%),#10291a;border-color:#56dc8b;box-shadow:0 0 0 4px rgba(57,208,119,.07),0 14px 34px rgba(0,0,0,.13)}
-.upload-icon{background:linear-gradient(145deg,rgba(71,216,128,.20),rgba(31,125,69,.18));color:#7af0a7;border:1px solid rgba(85,216,132,.16)}
-.upload strong{color:#d9f3e1;font-size:13px}.upload span{color:#93ad9c}.upload .format{color:#6f8d79}
-.preview{background:#09170f;border-color:#294633}.preview img{background:#08140d}.preview-tools{background:#0e2116;border-top-color:#294633}.preview-tools span{color:#a2bbaa}
-.btn{border-radius:11px;padding:10px 14px;font-size:10px;letter-spacing:.1px}.btn-primary{background:linear-gradient(135deg,#3cdb83,#1ba65d);color:#062112;box-shadow:0 6px 20px rgba(30,190,96,.19),inset 0 1px 0 rgba(255,255,255,.23);font-weight:850}
-.btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#63eca0,#29bd70);box-shadow:0 9px 25px rgba(30,190,96,.24);transform:translateY(-1px)}
-.btn-secondary{background:#153322;border-color:#31553c;color:#b7e7c4}.btn-secondary:hover{background:#1a402a;border-color:#4a885b;color:#e4ffeb}
-.btn-ghost{background:#0d1e14;border-color:#294633;color:#9fbaa8}.btn-ghost:hover{background:#142c1d;border-color:#3b6849;color:#e0f5e6}
-.btn-danger{background:#321c1b;border-color:#63332f;color:#ffaaa1}.btn:disabled{opacity:.42;filter:saturate(.65)}
-.toggle-line{color:#9bb4a2}.toggle-line input{accent-color:#39cf7c}.toggle-line strong{color:#c0e5cb!important}
-.status{background:#102419;border-color:#2a4b34;color:#bad5c2}.status.success{background:#102e1d;border-color:#2c7547;color:#a5efbd}.status.warn{background:#302716;border-color:#69532d;color:#f1d18c}.status.error{background:#321e1d;border-color:#6a3731;color:#ffb1a8}
-.progress{background:#0d2116;border-color:#2c5038}.progress-head{color:#c1ddca}.progress-track{background:#1c3928}.progress-track i{background:linear-gradient(90deg,#6aeca0,#28b96b)}.progress-step{color:#849e8d}
-.result-empty{background:radial-gradient(circle at 50% 25%,rgba(57,174,99,.08),transparent 45%),#0b1b12;border:1.5px dashed #31543b;border-radius:16px}
-.result-empty .leaf{color:#5ce291;background:rgba(51,192,105,.12);border:1px solid rgba(86,218,133,.2)}.result-empty strong{color:#d9f1e1}.result-empty p{color:#839e8c;line-height:1.7}
-.result-banner{background:radial-gradient(circle at 85% 12%,rgba(61,215,124,.12),transparent 28%),linear-gradient(120deg,#123522,#102a1b);border:1px solid #2a593a;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
-.result-kicker{color:#75dfa0}.result-banner h3{color:#e4f9e9}.result-banner p{color:#91b19b}
-.score-ring{background:conic-gradient(#4be18b var(--deg),#21432e 0);filter:drop-shadow(0 5px 12px rgba(38,194,104,.13))}.score-ring:before{background:#102719}.score-ring b{color:#c8f8d5}.score-ring span{color:#82a18d}
-.result-stats{gap:9px}.result-stat{background:#0d2116;border-color:#294633}.result-stat span{color:#8da997}.result-stat b{color:#d7f1df}.result-stat small{color:#718c7a}
-.result-columns{gap:13px}.result-panel{background:linear-gradient(160deg,#102318,#0d1e14);border-color:#294633;border-radius:15px}.panel-title strong{color:#ccebd5}.panel-title span{color:#789584}
-.prediction-head{color:#abc2b1}.prediction-head b{color:#e0f4e6}.prediction-head span b{color:#83e7a7!important}
-.bar{background:#1c3727}.bar i{background:linear-gradient(90deg,#72eca0,#2fc477,#179958);box-shadow:0 0 12px rgba(57,206,119,.15)}
-.insight-note{background:#10271a;border-color:#2a4a34}.insight-note strong{color:#b5ebc5}.insight-note p{color:#91aa9a}
-.photo-viz figure{background:#0b1a11;border-color:#2a4934}.photo-viz img{background:#07140c}.photo-viz figcaption{color:#8ea997}
-.attention-empty{background:#0b1b12;border-color:#31543b;color:#89a393}
-.quality-card{background:#0c1d13;border-color:#294633}.quality-card .q-label{color:#8aa594}.quality-card strong{color:#d1edda}.quality-card .q-hint{color:#6f8c79}
-.color-channel{color:#a0b9a9}.color-channel b{color:#c7dfcf}.meter{background:#203b2b}.meter i{background:linear-gradient(90deg,#78e9a1,#32bb70)}
-.care-card{background:linear-gradient(155deg,#12281a,#0d1e14);border-color:#294633}.care-card .care-num{color:#6dcf91}.care-card h4{color:#d4f0dd}.care-card p{color:#96ad9d;line-height:1.65}
-.warning{background:#302616;border-color:#66522e;color:#f0d29a}
-.disclaimer{color:#769080}
-.stat{background:linear-gradient(155deg,#12271a,#0d1e14);border-color:#294633;box-shadow:var(--shadow)}.stat .label{color:#87a190}.stat .value{color:#9debb6}.stat .foot{color:#718d7c}
-.table-wrap{border-color:#294633;background:#0b1b12}table{background:#0e2016}th,td{border-bottom-color:#203b2b}th{background:#13291b;color:#8eab98}td{color:#b2c9ba}tbody tr:hover{background:#142e1e}
-.empty{color:#819b8a}.list-item{background:#102318;border-color:#294633}.list-item strong{color:#d4ecdc}.list-item span{color:#89a392}
-.chart-row span{color:#a3bbab}.chart-row b{color:#c6e3cf}.chart-row .bar{background:#1c3727}
-.note-box{background:#302718;border-color:#63512d;color:#e7d19b}
-.guide-card{background:linear-gradient(155deg,#11261a,#0d1e14);border-color:#294633}.guide-card h3{color:#cdebd6}.guide-card p,.guide-card li{color:#9ab2a1}.guide-card ul{color:#9ab2a1}
-.footer{color:#6f8a79}.toast{background:#153a26;border:1px solid #36734a;color:#e6ffed;box-shadow:0 14px 38px rgba(0,0,0,.35)}
-.mobile-overlay.show{background:rgba(1,8,4,.68);backdrop-filter:blur(3px)}
-input[type="date"]{color-scheme:dark}input[type="checkbox"]{accent-color:#43d982}
-@media(max-width:920px){.sidebar{box-shadow:18px 0 52px rgba(0,0,0,.45)}.topbar{background:rgba(8,22,14,.94)}}
-@media(max-width:640px){.hero{border-radius:17px}.card{padding:16px}.result-banner{background:linear-gradient(120deg,#123522,#102a1b)}}
-@media(prefers-reduced-motion:reduce){.card,.nav button,.btn{transition:none!important}}
-
+.topbar{background:rgba(255,255,255,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 5px 20px rgba(24,48,31,.025)}
+.crumb{color:#6B7D72}.crumb strong{color:#243b2d}.top-right{gap:10px}
+.service-pill{background:#fff;border-color:var(--line);color:#52675a;box-shadow:0 1px 2px rgba(20,40,25,.025)}
+.service-dot{background:#1E7A46;box-shadow:0 0 0 3px #EAF6EE}
+.icon-btn{background:#fff;border-color:var(--line);color:#52675a}.icon-btn:hover{background:#f3f7f2;border-color:#b9cbb9;color:#174d34}
+.content{max-width:1520px;padding-top:23px}
+.hero{background:linear-gradient(112deg,#edf5ed 0%,#f8faf6 58%,#eaf3e9 100%);border:1px solid #d5e2d4;box-shadow:0 10px 30px rgba(34,74,44,.045);padding:22px 28px;margin-bottom:20px}
+.hero:before,.hero:after{border-color:rgba(31,111,74,.10)}.hero:before{box-shadow:0 0 0 35px rgba(31,111,74,.025),0 0 0 75px rgba(31,111,74,.018)}
+.eyebrow{color:#1F6F4A;letter-spacing:1.65px}.hero h1{color:#142d1e;text-shadow:none;margin:7px 0}.hero p{color:#4B5D52;line-height:1.6}
+.hero-side{background:rgba(255,255,255,.82);border:1px solid #d5e2d4;box-shadow:0 4px 16px rgba(30,75,43,.035)}
+.hero-side .big{color:#174d34}.hero-side small{color:#607267;line-height:1.5}
+.section-head{margin:20px 0 13px}.section-head h2{color:#142d1e;font-size:21px;letter-spacing:-.7px}.section-head p{color:#5f7165;line-height:1.55}
+.badge{background:#EAF6EE;color:#1e6a42;border:1px solid #d4e8d8;letter-spacing:.25px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:19px;transition:border-color .18s,box-shadow .18s}
+.card:hover{border-color:#c7d7c6;box-shadow:0 4px 14px rgba(27,54,35,.045),0 18px 40px rgba(27,54,35,.055)}
+.card h3{color:#213b2b;font-size:14px}.card-sub{color:#607267;line-height:1.55}
+.field label{color:#40564a}.field input,.field select,.field textarea{background:#fbfcfa;border:1px solid #cbd7ca;color:#142119;box-shadow:none;border-radius:10px}
+.field input::placeholder,.field textarea::placeholder{color:#6B7D72;opacity:1}.field input:focus,.field select:focus,.field textarea:focus{border-color:#1F6F4A;box-shadow:0 0 0 3px rgba(31,111,74,.10)}
+.field select option{background:#fff;color:#142119}.muted{color:#6B7D72}
+.upload{background:linear-gradient(180deg,#fcfefb,#f3f8f2);border:1.5px dashed #a9c2aa;min-height:190px}
+.upload:hover,.upload.drag{background:#edf7ee;border-color:#1F6F4A;box-shadow:0 0 0 4px rgba(31,111,74,.055),0 10px 24px rgba(30,75,43,.055)}
+.upload-icon{background:#EAF6EE;color:#1F6F4A;border:1px solid #d7e9da}.upload strong{color:#203d2b;font-size:13px}.upload span{color:#4B5D52}.upload .format{color:#6B7D72}
+.preview{background:#f3f6f1;border-color:var(--line)}.preview img{background:#f8faf7}.preview-tools{background:#fbfcfa;border-top-color:var(--line)}.preview-tools span{color:#4B5D52}
+.btn{border-radius:10px;padding:10px 14px;font-size:10px;letter-spacing:.1px}.btn-primary{background:#1F6F4A;color:#fff;box-shadow:0 5px 13px rgba(31,111,74,.14);font-weight:820}
+.btn-primary:hover:not(:disabled){background:#185a3c;box-shadow:0 7px 17px rgba(31,111,74,.17);transform:translateY(-1px)}
+.btn-secondary{background:#EAF6EE;border-color:#d6e8d8;color:#1c5d3b}.btn-secondary:hover{background:#e0f0e3;border-color:#c4dec9;color:#174d34}
+.btn-ghost{background:#fff;border-color:var(--line);color:#4B5D52}.btn-ghost:hover{background:#f4f7f3;border-color:#c7d7c6;color:#174d34}
+.btn-danger{background:#FDECE9;border-color:#f1d4d0;color:#A63A2B}.btn:disabled{opacity:.48;filter:none}
+.toggle-line{color:#4B5D52}.toggle-line input{accent-color:#1F6F4A}.toggle-line strong{color:#31543c!important}
+.status{background:#f4f8f3;border-color:#dbe5d9;color:#40564a}.status.success{background:#EAF6EE;border-color:#cfe6d4;color:#1E7A46}.status.warn{background:#FEF4E2;border-color:#efdcb9;color:#9A5B00}.status.error{background:#FDECE9;border-color:#efcfca;color:#A63A2B}
+.progress{background:#f4f8f3;border-color:#dbe6d9}.progress-head{color:#405c48}.progress-track{background:#e2ebe1}.progress-track i{background:linear-gradient(90deg,#65a77a,#1F6F4A)}.progress-step{color:#6B7D72}
+.result-empty{background:#fbfdf9;border:1.5px dashed #d1ddd0;border-radius:16px}.result-empty .leaf{color:#1F6F4A;background:#EAF6EE;border:1px solid #d9e9db}.result-empty strong{color:#40564a}.result-empty p{color:#6B7D72;line-height:1.65}
+.result-content{gap:13px}.result-panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 8px rgba(27,54,35,.025)}
+.result-banner{background:#fff;border:1px solid var(--line);box-shadow:none}.result-kicker{color:#1F6F4A}.result-banner h3{color:#142119}.result-banner p{color:#6B7D72}
+.score-ring{background:conic-gradient(#1F6F4A var(--deg),#e5ece3 0);filter:none}.score-ring:before{background:#fff}.score-ring b{color:#142119}.score-ring span{color:#6B7D72}
+.result-stats{gap:9px}.result-stat{background:#EEF2EC;border-color:#dce4d9}.result-stat span{color:#4B5D52}.result-stat b{color:#142119}.result-stat small{color:#6B7D72}
+.result-columns{gap:13px}.panel-title strong{color:#203b2b}.panel-title span{color:#6B7D72}
+.prediction-head{color:#40564a}.prediction-head b{color:#142119}.prediction-head span b{color:#1F6F4A!important}
+.bar{background:#e9efe7}.bar i{background:linear-gradient(90deg,#78ad82,#1F6F4A);box-shadow:none}
+.insight-note{background:#EEF2EC;border-color:#dce4d9}.insight-note strong{color:#31543c}.insight-note p{color:#4B5D52}
+.photo-viz figure{background:#f8faf7;border-color:var(--line)}.photo-viz img{background:#f1f5ef}.photo-viz figcaption{color:#6B7D72}
+.attention-empty{background:#f7faf6;border-color:#d5e0d3;color:#52675a}
+.quality-card{background:#f7faf6;border-color:#dce5d9}.quality-card .q-label{color:#4B5D52}.quality-card strong{color:#142119}.quality-card .q-hint{color:#6B7D72}
+.color-channel{color:#4B5D52}.color-channel b{color:#142119}.meter{background:#e5ece3}.meter i{background:linear-gradient(90deg,#8cbb8d,#2e8659)}
+.care-card{background:#fbfcfa;border-color:#dce5d9}.care-card .care-num{color:#1F6F4A}.care-card h4{color:#203b2b}.care-card p{color:#4B5D52;line-height:1.65}
+.warning{background:#FEF4E2;border-color:#efdcb9;color:#80500a}
+.disclaimer{color:#6B7D72}
+.stat{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}.stat .label{color:#6B7D72}.stat .value{color:#1F6F4A}.stat .foot{color:#6B7D72}
+.table-wrap{border-color:var(--line);background:#fff}table{background:#fff}th,td{border-bottom-color:#e8eee6}th{background:#f4f7f2;color:#5e7164}td{color:#40564a}tbody tr:hover{background:#f8fbf7}
+.empty{color:#6B7D72}.list-item{background:#fff;border-color:var(--line)}.list-item strong{color:#203b2b}.list-item span{color:#6B7D72}
+.chart-row span{color:#4B5D52}.chart-row b{color:#203b2b}.chart-row .bar{background:#e5ece3}
+.note-box{background:#FEF4E2;border-color:#efdcb9;color:#80500a}
+.guide-card{background:#fff;border-color:var(--line)}.guide-card h3{color:#203b2b}.guide-card p,.guide-card li{color:#4B5D52}.guide-card ul{color:#4B5D52}
+.footer{color:#6B7D72}.toast{background:#174d34;border:1px solid #246442;color:#fff;box-shadow:0 14px 38px rgba(24,60,36,.18)}
+.mobile-overlay.show{background:rgba(20,33,25,.26);backdrop-filter:blur(2px)}
+input[type="date"]{color-scheme:light}input[type="checkbox"]{accent-color:#1F6F4A}
+/* Report hierarchy: triage first, proof and verdict second, actions before technical detail. */
+.report-context{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 1px 0}
+.report-context-left{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#6B7D72;font-size:10px}
+.report-context-left strong{color:#243b2d;font-weight:760}
+.report-context-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.triage-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid;letter-spacing:.1px}
+.triage-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.triage-healthy{color:#1E7A46;background:#EAF6EE;border-color:#cfe8d5}
+.triage-caution{color:#9A5B00;background:#FEF4E2;border-color:#f0dfbe}
+.triage-high{color:#A63A2B;background:#FDECE9;border-color:#f0d2cd}
+.result-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:12px;align-items:stretch}
+.evidence-card,.verdict-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(27,54,35,.025)}
+.evidence-head,.verdict-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid #e8eee6}
+.evidence-head strong,.verdict-head strong{font-size:11px;color:#203b2b}.evidence-head span,.verdict-head span{font-size:9px;color:#6B7D72}
+.evidence-image{height:218px;background:#EEF2EC;display:grid;place-items:center;overflow:hidden}
+.evidence-image img{width:100%;height:100%;object-fit:contain;background:#f6f8f5}
+.evidence-placeholder{color:#6B7D72;text-align:center;font-size:11px;padding:20px}
+.evidence-controls{display:flex;gap:7px;padding:10px 12px;background:#fbfcfa;border-top:1px solid #e8eee6}
+.evidence-toggle{border:1px solid #d5ddd2;border-radius:8px;background:#fff;color:#4B5D52;padding:7px 10px;font-size:9px;font-weight:750}
+.evidence-toggle.active{background:#EAF6EE;border-color:#c9dfce;color:#1F6F4A}
+.evidence-toggle:disabled{opacity:.45;cursor:not-allowed}
+.evidence-note{padding:10px 13px;color:#6B7D72;font-size:9px;line-height:1.5}
+.verdict-card{padding:16px 17px;display:flex;flex-direction:column;justify-content:space-between}
+.verdict-overline{font-size:9px;font-weight:850;color:#6B7D72;letter-spacing:1px;text-transform:uppercase}
+.verdict-card h3{font-size:clamp(18px,2vw,24px);letter-spacing:-.7px;line-height:1.2;color:#142119;margin:8px 0 4px}
+.verdict-crop{font-size:10px;color:#6B7D72}
+.verdict-score-row{display:flex;align-items:center;gap:15px;margin:19px 0 15px}
+.verdict-score-copy b{display:block;font-size:30px;line-height:1;color:#142119;letter-spacing:-1.1px}
+.verdict-score-copy span{display:block;margin-top:5px;color:#52675a;font-size:10px;font-weight:750}
+.verdict-score-copy small{display:block;margin-top:4px;color:#6B7D72;font-size:9px;line-height:1.4}
+.score-track{height:7px;border-radius:20px;background:#e8eee6;overflow:hidden;margin:0 0 12px}
+.score-track i{display:block;height:100%;background:linear-gradient(90deg,#70a97b,#1F6F4A);border-radius:20px}
+.verdict-explainer{font-size:10px;color:#4B5D52;line-height:1.55;padding:10px 11px;border-radius:10px;background:#f4f7f2;border:1px solid #e2e9df}
+.result-quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 2px}
+.result-quick-actions .btn{min-height:35px}
+.action-first .panel-title{margin-bottom:12px}
+.action-first .care-grid{gap:9px}
+.action-first .care-card{padding:13px 14px}
+.action-first .care-card .care-num{font-size:9px;letter-spacing:.65px;font-weight:850}
+.action-first .care-card h4{margin:5px 0 5px;font-size:12px}
+.action-first .care-card p{font-size:10px;margin:0}
+.triage-message{border-radius:11px;padding:10px 12px;font-size:10px;line-height:1.5;border:1px solid;margin-top:10px}
+.triage-message.healthy{background:#EAF6EE;border-color:#d2e8d7;color:#27623c}
+.triage-message.caution{background:#FEF4E2;border-color:#efdfbd;color:#80500a}
+.triage-message.high{background:#FDECE9;border-color:#f0d4cf;color:#8f3328}
+.prediction-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(220px,.88fr);gap:14px}
+.prediction-list{display:grid;gap:12px}
+.prediction{min-width:0}
+.prediction-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:10px}
+.prediction-head span{min-width:0;line-height:1.4}.prediction-head b{flex:0 0 auto;font-variant-numeric:tabular-nums}
+.prediction .bar{height:7px;border-radius:20px;overflow:hidden;background:#edf1eb}
+.prediction .bar i{display:block;height:100%;border-radius:20px;background:var(--prediction-color,#1F6F4A);box-shadow:none}
+.distribution-card{background:#f7faf6;border:1px solid #e1e9df;border-radius:12px;padding:13px}
+.distribution-card h4{font-size:11px;color:#203b2b;margin:0 0 5px}
+.distribution-card p{font-size:9px;color:#6B7D72;margin:0 0 12px;line-height:1.5}
+.distribution-stack{height:13px;display:flex;overflow:hidden;border-radius:20px;background:#e6ece3;margin-bottom:12px}
+.distribution-stack span{display:block;height:100%;min-width:0}
+.distribution-legend{display:grid;gap:7px}
+.distribution-legend-row{display:flex;align-items:flex-start;gap:7px;font-size:9px;color:#4B5D52;line-height:1.35}
+.distribution-legend-row i{width:8px;height:8px;border-radius:3px;flex:0 0 8px;margin-top:2px}
+.distribution-legend-row b{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;color:#203b2b}
+.diagnostics-drawer{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.diagnostics-drawer summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;font-size:11px;font-weight:800;color:#294b35;background:#fbfcfa}
+.diagnostics-drawer summary::-webkit-details-marker{display:none}
+.diagnostics-drawer summary:after{content:"＋";font-size:16px;color:#1F6F4A;font-weight:500}
+.diagnostics-drawer[open] summary:after{content:"−"}
+.diagnostics-drawer summary span{display:block;font-size:9px;font-weight:500;color:#6B7D72;margin-top:3px}
+.diagnostics-body{padding:14px;border-top:1px solid #e8eee6;display:grid;gap:13px}
+.diagnostics-body .result-panel{box-shadow:none;padding:13px}
+.diagnostic-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.diagnostic-chip{background:#EEF2EC;border:1px solid #dce5d9;border-radius:10px;padding:10px}
+.diagnostic-chip span{display:block;color:#6B7D72;font-size:9px}
+.diagnostic-chip b{display:block;color:#203b2b;font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums}
+.report-footnote{font-size:9px;line-height:1.55;color:#6B7D72}
+@media(max-width:1100px){.result-hero-grid{grid-template-columns:1fr 1fr}.prediction-layout{grid-template-columns:1fr}.evidence-image{height:200px}}
+@media(max-width:920px){.sidebar{box-shadow:18px 0 44px rgba(20,50,28,.16)}.topbar{background:rgba(255,255,255,.95)}.scan-grid{grid-template-columns:1fr}.result-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.content{padding:15px 13px 35px}.hero{border-radius:16px;padding:19px 18px}.hero h1{font-size:26px}.hero p{font-size:11px}.hero-side{margin-top:13px}.card{padding:15px}.result-hero-grid{grid-template-columns:1fr}.evidence-image{height:215px}.verdict-card{padding:15px}.verdict-score-row{margin:14px 0 12px}.prediction-layout{grid-template-columns:1fr}.diagnostic-summary{grid-template-columns:1fr 1fr}.result-quick-actions .btn{flex:1}.action-first .care-grid{grid-template-columns:1fr}.report-context{align-items:flex-start}.result-banner{background:#fff}}
+@media(prefers-reduced-motion:reduce){.card,.nav button,.btn{transition:none!important}.view{animation:none!important}}
 </style>
 </head>
 <body>
@@ -218,21 +288,83 @@ function entropyRead(r){const e=Number(r.uncertainty?.normalized_entropy||0);if(
 function metricHint(key,v){const n=Number(v);if(!Number.isFinite(n))return 'Not available';if(key==='brightness')return n<65?'Low light':n>205?'Bright image':'Image brightness';if(key==='contrast')return n<22?'Low contrast':'Tonal variation';if(key==='sharpness_indicator')return n<3?'Low edge detail':'Edge detail indicator';if(key==='green_fraction')return `${(n*100).toFixed(1)}% green-pixel heuristic`;if(key==='grayscale_entropy_bits')return 'Visual information measure';return 'Image measurement'}
 function qualityCards(q){const items=[['Resolution',`${q.width||'—'} × ${q.height||'—'}`,'Original image dimensions',null],['Brightness',q.brightness,'0–255 grayscale mean','brightness'],['Contrast',q.contrast,'Grayscale intensity spread','contrast'],['Sharpness',q.sharpness_indicator,'Edge-strength heuristic','sharpness_indicator'],['Green pixels',q.green_fraction==null?'—':`${(q.green_fraction*100).toFixed(1)}%`,'Colour heuristic · not leaf area','green_fraction'],['Image entropy',q.grayscale_entropy_bits,'Grayscale histogram measure','grayscale_entropy_bits'],['Saturation',q.mean_saturation,'Mean HSV saturation · 0–255','mean_saturation'],['Dark pixels',q.dark_pixel_fraction==null?'—':`${(q.dark_pixel_fraction*100).toFixed(1)}%`,'Pixels with grayscale below 40','dark_pixel_fraction'],['Highlights',q.highlight_pixel_fraction==null?'—':`${(q.highlight_pixel_fraction*100).toFixed(1)}%`,'Pixels with grayscale above 225','highlight_pixel_fraction']];return items.map(([name,value,sub,key])=>{let width=0;if(key&&q[key]!=null){let n=Number(q[key]);if(key==='brightness'||key==='mean_saturation')width=Math.max(0,Math.min(100,n/255*100));if(key==='contrast')width=Math.max(0,Math.min(100,n/90*100));if(key==='sharpness_indicator')width=Math.max(0,Math.min(100,n/30*100));if(key==='green_fraction'||key==='dark_pixel_fraction'||key==='highlight_pixel_fraction')width=Math.max(0,Math.min(100,n*100));if(key==='grayscale_entropy_bits')width=Math.max(0,Math.min(100,n/8*100))}return `<div class="quality-card"><div class="q-label">${name}</div><strong>${escapeHtml(value??'—')}</strong><div class="q-hint">${sub}</div>${key?`<div class="meter"><i style="width:${width}%"></i></div>`:''}</div>`}).join('')}
 function colorProfile(q){const items=[['Red',q.mean_red,'#c76a65'],['Green',q.mean_green,'#4d9a6a'],['Blue',q.mean_blue,'#6c8fb1']];return `<div class="result-panel"><div class="panel-title"><strong>Average colour channels</strong><span>RGB · 0 to 255</span></div><div class="color-channels">${items.map(([name,value,color])=>`<div class="color-channel"><span>${name}</span><div class="bar"><i style="width:${Math.max(0,Math.min(100,(Number(value)||0)/255*100))}%;background:${color}"></i></div><b>${value??'—'}</b></div>`).join('')}</div><p class="muted" style="margin:10px 0 0">Channel averages describe the whole photograph, including its background. They are not leaf pigment measurements.</p></div>`}
-function renderResult(r){$('resultEmpty').classList.add('hidden');$('resultContent').classList.remove('hidden');if(!r.accepted){$('resultContent').innerHTML=`<div class="warning"><strong>Let's improve the photograph</strong><br>${escapeHtml(r.message||'Please upload a clearer leaf photograph.')}<br><span style="opacity:.8">${escapeHtml(r.quality_note||'')}</span></div><div class="panel-title" style="margin-top:12px"><strong>Photo observations</strong></div><div class="quality-grid">${qualityCards(r.quality_metrics||{})}</div>`;return}
-const q=r.quality_metrics||{},g=r.guidance||{},u=r.uncertainty||{},spread=modelSpread(r),preds=r.predictions||[],score=Math.max(0,Math.min(1,Number(r.confidence)||0)),healthy=Math.max(0,Math.min(1,Number(r.healthy_probability)||0)),margin=Math.max(0,Number(u.top_two_margin)||0),entropy=Math.max(0,Number(u.normalized_entropy)||0),crop=cropFromLabel(r.prediction),condition=classFromLabel(r.prediction),risk=r.risk||'Uncertain — confirm locally';
-const predHtml=preds.map((x,i)=>{const v=Math.max(0,Math.min(1,Number(x.probability)||0));return `<div class="prediction"><div class="prediction-head"><span><b style="color:${i===0?'#315e3e':'#7b887e'}">${String(i+1).padStart(2,'0')}</b> &nbsp;${escapeHtml(x.display||x.label)}</span><b>${prettyPercent(v)}</b></div><div class="bar"><i style="width:${v*100}%"></i></div></div>`}).join('');
-let imagePanel='';if(r.gradcam_png_base64){imagePanel=`<div class="result-panel"><div class="panel-title"><strong>Visual attention review</strong><span>Optional model overlay</span></div><div class="photo-viz">${previewUrl?`<figure><img src="${previewUrl}" alt="Original uploaded photograph"><figcaption>Original photograph</figcaption></figure>`:''}<figure><img src="data:image/png;base64,${r.gradcam_png_base64}" alt="Model attention overlay"><figcaption>Attention overlay · not a disease boundary</figcaption></figure></div><div class="insight-note"><strong>How to read this visual</strong><p>The overlay highlights image regions associated with the selected model output. It does not show confirmed infected tissue or prove the model's reasoning.</p></div></div>`}else{imagePanel=`<div class="result-panel"><div class="panel-title"><strong>Visual explanation</strong><span>Optional</span></div><div class="attention-empty">No attention overlay was requested or available for this run. Enable “Generate model attention overlay” before the next scan to try it.</div></div>`}
-const scanWhen=r.created_at?new Date(r.created_at).toLocaleString():'Just now';
-let html=`<div class="result-banner"><div><div class="result-kicker">Screening result ${r.scan_id?`· Record #${r.scan_id}`:'· New analysis'}</div><h3>${escapeHtml(r.display_prediction||condition)}</h3><p>${escapeHtml(crop)} · ${escapeHtml(scanWhen)}</p></div><div class="score-ring" style="--deg:${score*360}deg"><div><b>${prettyPercent(score)}</b><span>Model score</span></div></div></div>
-<div class="result-stats"><div class="result-stat"><span>Healthy-class score</span><b>${prettyPercent(healthy)}</b><small>Sum of healthy-class outputs</small></div><div class="result-stat"><span>Top-two margin</span><b>${prettyPercent(margin)}</b><small>Difference between top 2</small></div><div class="result-stat"><span>Output entropy</span><b>${entropy.toFixed(2)}</b><small>Normalised distribution spread</small></div><div class="result-stat"><span>Photo dimensions</span><b>${q.width||'—'} × ${q.height||'—'}</b><small>Uploaded image size</small></div></div>
-<div class="result-columns"><div class="result-panel"><div class="panel-title"><strong>Ranked model outputs</strong><span>Top ${preds.length} of 38 classes</span></div>${predHtml||'<div class="empty">No ranked outputs were returned.</div>'}<div class="insight-note"><strong>${escapeHtml(spread[0])}</strong><p>${escapeHtml(spread[1])}</p></div></div><div class="result-panel"><div class="panel-title"><strong>Output distribution</strong><span>Interpretive summary</span></div><div class="insight-note"><strong>Leading class</strong><p>${escapeHtml(condition)} for the ${escapeHtml(crop)} class family.</p></div><div class="insight-note"><strong>Model-output spread</strong><p>${escapeHtml(entropyRead(r))}</p></div><div class="insight-note"><strong>Screening note</strong><p>${escapeHtml(risk)}. The score is not a verified probability of disease.</p></div></div></div>
-<div class="result-panel"><div class="panel-title"><strong>Photograph diagnostics</strong><span>Image-derived measurements</span></div><div class="quality-grid">${qualityCards(q)}</div><p class="muted" style="margin:10px 0 0">These measurements describe the uploaded image. Green pixels are not measured leaf coverage, and sharpness is a simple edge-strength indicator.</p></div>${colorProfile(q)}
-${imagePanel}
-<div class="result-panel"><div class="panel-title"><strong>Suggested next steps</strong><span>Rule-based care notes</span></div><div class="care-grid"><div class="care-card"><div class="care-num">01 · OBSERVE</div><h4>Low-impact first</h4><p>${escapeHtml(g.organic||'Compare symptoms across multiple leaves and consult local crop guidance.')}</p></div><div class="care-card"><div class="care-num">02 · VERIFY</div><h4>Before treatment</h4><p>${escapeHtml(g.chemical||'Confirm the suspected condition before considering any treatment.')}</p></div><div class="care-card"><div class="care-num">03 · PREVENT</div><h4>Ongoing care</h4><p>${escapeHtml(g.prevention||'Maintain suitable airflow, monitor nearby plants and follow crop-specific advice.')}</p></div></div><div class="warning" style="margin-top:10px"><strong>${escapeHtml(g.urgency||'Confirm locally')}</strong> · This is an AI screening output. Do not apply pesticides or remove plants based only on this result.</div></div>
-<div class="result-actions"><button class="btn btn-primary" id="downloadReportBtn">Download detailed report</button><button class="btn btn-secondary" id="downloadJsonBtn">Export result data (JSON)</button><button class="btn btn-ghost" id="copySummaryBtn">Copy summary</button>${r.scan_id?`<button class="btn btn-ghost" id="serverPdfBtn">Server PDF report</button>`:''}<button class="btn btn-ghost" id="historyJumpBtn">Open history</button></div>
-<div class="disclaimer">${escapeHtml(r.disclaimer||'Screening support only. Model scores are not proven field accuracy. Confirm important findings with a qualified local expert.')}${r.saved?' · Saved to connected records.': ' · Not saved to connected database; a local browser copy is kept when available.'}</div>`;
-$('resultContent').innerHTML=html;
-$('downloadReportBtn').addEventListener('click',()=>downloadPrintableReport(r));$('downloadJsonBtn').addEventListener('click',()=>downloadJson(r));$('copySummaryBtn').addEventListener('click',()=>copySummary(r));$('historyJumpBtn').addEventListener('click',()=>switchView('history'));if(r.scan_id)$('serverPdfBtn').addEventListener('click',()=>downloadServerPdf(r.scan_id));}
+function renderResult(r){
+  $('resultEmpty').classList.add('hidden');
+  $('resultContent').classList.remove('hidden');
+  if(!r.accepted){
+    $('resultContent').innerHTML=`<div class="warning"><strong>Let's improve the photograph</strong><br>${escapeHtml(r.message||'Please upload a clearer leaf photograph.')}<br><span style="opacity:.9">${escapeHtml(r.quality_note||'')}</span></div><div class="panel-title" style="margin-top:12px"><strong>Photo observations</strong></div><div class="quality-grid">${qualityCards(r.quality_metrics||{})}</div>`;
+    return;
+  }
+  const q=r.quality_metrics||{},g=r.guidance||{},u=r.uncertainty||{},preds=r.predictions||[];
+  const score=Math.max(0,Math.min(1,Number(r.confidence)||0));
+  const healthy=Math.max(0,Math.min(1,Number(r.healthy_probability)||0));
+  const margin=Math.max(0,Number(u.top_two_margin)||0);
+  const entropy=Math.max(0,Number(u.normalized_entropy)||0);
+  const crop=cropFromLabel(r.prediction),condition=classFromLabel(r.prediction);
+  const risk=String(r.risk||'Uncertain — confirm locally');
+  const isHealthy=/healthy/i.test(String(r.prediction||''));
+  const isHigh=/\b(urgent|critical|severe|high severity)\b/i.test(String(g.urgency||''));
+  const triage=isHealthy?{cls:'healthy',pill:'Healthy class predicted',message:'The model selected a healthy class. Continue routine monitoring; this result does not guarantee that the plant is disease-free.'}:
+    isHigh?{cls:'high',pill:'Urgent review · seek local advice',message:'The available guidance flags a potentially urgent issue. Arrange prompt assessment by a qualified local agricultural professional.'}:
+    {cls:'caution',pill:'Confirm locally',message:'The model selected a disease-associated class, but the output is not a confirmed diagnosis. Compare multiple leaves and seek independent confirmation before acting.'};
+  const topFive=preds.slice(0,5);
+  const palette=['#1F6F4A','#5D9569','#8BAE83','#C18A32','#7890A5'];
+  const predHtml=topFive.map((x,i)=>{
+    const v=Math.max(0,Math.min(1,Number(x.probability)||0));
+    return `<div class="prediction"><div class="prediction-head"><span><b style="color:#6B7D72">${String(i+1).padStart(2,'0')}</b> &nbsp;${escapeHtml(x.display||x.label)}</span><b>${prettyPercent(v)}</b></div><div class="bar"><i style="width:${v*100}%;--prediction-color:${palette[i]}"></i></div></div>`;
+  }).join('');
+  const topFiveTotal=Math.min(1,topFive.reduce((sum,x)=>sum+Math.max(0,Number(x.probability)||0),0));
+  const remaining=Math.max(0,1-topFiveTotal);
+  const distSegments=topFive.map((x,i)=>`<span style="width:${Math.max(0,Number(x.probability)||0)*100}%;background:${palette[i]}" title="${escapeHtml(x.display||x.label)}"></span>`).join('')+`<span style="width:${remaining*100}%;background:#dfe7dc" title="Remaining classes"></span>`;
+  const distLegend=topFive.map((x,i)=>`<div class="distribution-legend-row"><i style="background:${palette[i]}"></i><span>${escapeHtml(x.display||x.label)}</span><b>${prettyPercent(x.probability)}</b></div>`).join('')+`<div class="distribution-legend-row"><i style="background:#dfe7dc"></i><span>Remaining ${Math.max(0,38-topFive.length)} classes</span><b>${prettyPercent(remaining)}</b></div>`;
+  const overlayAvailable=Boolean(r.gradcam_png_base64);
+  const originalSrc=previewUrl||'';
+  const overlaySrc=overlayAvailable?`data:image/png;base64,${r.gradcam_png_base64}`:'';
+  const scanWhen=r.created_at?new Date(r.created_at).toLocaleString():'Just now';
+  const photoMarkup=originalSrc?`<img id="evidencePhoto" src="${originalSrc}" alt="Original uploaded leaf photograph">`:`<div class="evidence-placeholder">Original photograph preview is not available in this view.</div>`;
+  const diagnostics=`<details class="diagnostics-drawer"><summary><div>Photograph diagnostics & model details<span>Technical measurements · collapsed by default</span></div></summary><div class="diagnostics-body"><div class="diagnostic-summary"><div class="diagnostic-chip"><span>Top-two margin</span><b>${prettyPercent(margin)}</b></div><div class="diagnostic-chip"><span>Normalised entropy</span><b>${entropy.toFixed(3)}</b></div><div class="diagnostic-chip"><span>Healthy-class score</span><b>${prettyPercent(healthy)}</b></div></div><div class="result-panel"><div class="panel-title"><strong>Photograph diagnostics</strong><span>Image-derived measurements</span></div><div class="quality-grid">${qualityCards(q)}</div><p class="report-footnote" style="margin:10px 0 0">These measurements describe the complete uploaded photograph, including its background. They are not disease-severity scores, leaf-area measurements or proof that an image contains a leaf.</p></div>${colorProfile(q)}<p class="report-footnote">Model version and inference latency are not currently returned by the analysis API, so they are not shown here. Attention overlays, when available, indicate model-associated regions and are not disease boundaries.</p></div></details>`;
+  const html=`
+    <div class="report-context">
+      <div class="report-context-left"><strong>${escapeHtml(r.plant_name||crop||'Plant screening')}</strong><span>·</span><span>${escapeHtml(scanWhen)}</span>${r.scan_id?`<span>· Record #${r.scan_id}</span>`:''}</div>
+      <div class="report-context-right"><button type="button" class="btn btn-ghost" id="newScreeningTopBtn">New screening</button><span class="triage-pill triage-${triage.cls}">${triage.pill}</span></div>
+    </div>
+    <div class="result-hero-grid">
+      <section class="evidence-card" aria-label="Photograph evidence">
+        <div class="evidence-head"><strong>Leaf photograph</strong><span>${escapeHtml(q.width||'—')} × ${escapeHtml(q.height||'—')}</span></div>
+        <div class="evidence-image">${photoMarkup}</div>
+        <div class="evidence-controls"><button type="button" class="evidence-toggle active" id="showOriginalBtn">Original</button><button type="button" class="evidence-toggle" id="showOverlayBtn" ${overlayAvailable?'':'disabled'}>Attention overlay</button></div>
+        <div class="evidence-note"><strong style="color:#4B5D52">Photo check:</strong> ${escapeHtml(r.quality_note||'Basic photograph checks completed.')}<br><span id="evidenceCaption">${overlayAvailable?'Original upload. Switch to attention overlay to inspect model-associated regions.':'No attention overlay was available for this scan; enable it before the next analysis to request one.'}</span></div>
+      </section>
+      <section class="verdict-card" aria-label="Screening summary">
+        <div><div class="verdict-overline">AI screening result · not a diagnosis</div><h3>${escapeHtml(r.display_prediction||condition)}</h3><div class="verdict-crop">${escapeHtml(crop)} · ${isHealthy?'Healthy-class output':isHigh?'Urgent review recommended':'Possible condition · confirmation needed'}</div></div>
+        <div class="verdict-score-row"><div class="score-ring" style="--deg:${score*360}deg"><div><b>${prettyPercent(score)}</b><span>Model score</span></div></div><div class="verdict-score-copy"><b>${prettyPercent(score)}</b><span>Top-class model score</span><small>This is the model's output score, not a calibrated probability that the disease is present.</small></div></div>
+        <div class="score-track"><i style="width:${score*100}%"></i></div>
+        <div class="verdict-explainer">${triage.message}</div>
+      </section>
+    </div>
+    <div class="result-quick-actions"><button class="btn btn-secondary" id="downloadReportBtn">Download report</button><button class="btn btn-ghost" id="copySummaryBtn">Copy summary</button>${r.scan_id?`<button class="btn btn-ghost" id="serverPdfBtn">PDF report</button>`:''}</div>
+    <section class="result-panel action-first"><div class="panel-title"><strong>What to do next</strong><span>Practical guidance · observe before acting</span></div><div class="care-grid"><div class="care-card"><div class="care-num">01 · OBSERVE</div><h4>Low-impact first</h4><p>${escapeHtml(g.organic||'Compare symptoms across multiple leaves and consult local crop guidance.')}</p></div><div class="care-card"><div class="care-num">02 · VERIFY</div><h4>Confirm before treatment</h4><p>${escapeHtml(g.chemical||'Confirm the suspected condition before considering any treatment.')}</p></div><div class="care-card"><div class="care-num">03 · PREVENT</div><h4>Ongoing care</h4><p>${escapeHtml(g.prevention||'Maintain suitable airflow, monitor nearby plants and follow crop-specific advice.')}</p></div></div><div class="triage-message ${triage.cls}"><strong>${escapeHtml(g.urgency||triage.pill)}</strong> · ${escapeHtml(triage.message)} Do not apply pesticides based only on this result.</div></section>
+    <section class="result-panel"><div class="panel-title"><strong>Top matching model outputs</strong><span>Five highest-scoring classes</span></div><div class="prediction-layout"><div class="prediction-list">${predHtml||'<div class="empty">No ranked outputs were returned.</div>'}</div><aside class="distribution-card"><h4>Output distribution</h4><p>Share of the model's 38 class scores represented by the five leading outputs and the remaining classes.</p><div class="distribution-stack" role="img" aria-label="Stacked distribution of top five model scores and remaining classes">${distSegments}</div><div class="distribution-legend">${distLegend}</div></aside></div><div class="report-footnote" style="margin-top:12px">The alternatives are outputs from the same classifier, not independent confirmations or verified diagnoses.</div></section>
+    ${diagnostics}
+    <div class="result-actions"><button class="btn btn-secondary" id="downloadJsonBtn">Export result data (JSON)</button><button class="btn btn-ghost" id="historyJumpBtn">Open scan history</button></div>
+    <div class="disclaimer">${escapeHtml(r.disclaimer||'This is an AI screening result, not a confirmed diagnosis. Model scores are not proven field accuracy.')}${r.saved?' · Saved to connected records.':' · Not saved to connected database; a browser-only copy may be available on this device.'} Confirm important findings with a qualified local agricultural expert.</div>`;
+  $('resultContent').innerHTML=html;
+  $('showOriginalBtn').addEventListener('click',()=>{
+    const img=$('evidencePhoto');if(img&&originalSrc)img.src=originalSrc;
+    $('showOriginalBtn').classList.add('active');$('showOverlayBtn').classList.remove('active');
+    $('evidenceCaption').textContent='Original uploaded photograph.';
+  });
+  $('showOverlayBtn').addEventListener('click',()=>{
+    const img=$('evidencePhoto');if(img&&overlaySrc){img.src=overlaySrc;$('showOverlayBtn').classList.add('active');$('showOriginalBtn').classList.remove('active');$('evidenceCaption').textContent='Attention overlay: highlights regions associated with the selected model output. It is not a disease boundary.';}
+  });
+  const startNewScreening=()=>{clearImage();$('dropzone').scrollIntoView({behavior:'smooth',block:'center'});};
+  $('newScreeningTopBtn').addEventListener('click',startNewScreening);
+  $('downloadReportBtn').addEventListener('click',()=>downloadPrintableReport(r));
+  $('downloadJsonBtn').addEventListener('click',()=>downloadJson(r));
+  $('copySummaryBtn').addEventListener('click',()=>copySummary(r));
+  $('historyJumpBtn').addEventListener('click',()=>switchView('history'));
+  if(r.scan_id)$('serverPdfBtn').addEventListener('click',()=>downloadServerPdf(r.scan_id));
+}
 function makeSummary(r){return [`AgriScan AI — Plant-health screening`,`Date: ${r.created_at||new Date().toISOString()}`,`Plant / plot: ${r.plant_name||'Not supplied'}`,`Image: ${r.filename||'Uploaded photograph'}`,`Top model output: ${r.display_prediction||r.prediction||'Not available'}`,`Model score: ${prettyPercent(r.confidence)}`,`Healthy-class score: ${prettyPercent(r.healthy_probability)}`,`Top-two margin: ${prettyPercent(r.uncertainty?.top_two_margin)}`,`Normalised output entropy: ${Number(r.uncertainty?.normalized_entropy||0).toFixed(3)}`,`Screening note: ${r.risk||'Not available'}`,`Photo quality: ${r.quality_note||'Not available'}`,``,`Important: This is an AI screening output, not a confirmed diagnosis or a calibrated probability. Verify findings with a qualified local agricultural professional before treatment decisions.`].join('\n')}
 function downloadJson(r){const blob=new Blob([JSON.stringify(r,null,2)],{type:'application/json'});downloadBlob(`agriscan-result-${Date.now()}.json`,blob)}
 function downloadBlob(name,blob){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
