@@ -1,0 +1,22 @@
+AGRISCAN AI — ENHANCED WEBSITE UPDATE
+
+This small update bundle contains only the two files to replace in the current GitHub repository:
+
+- app.py
+- index.html
+
+1. Extract this ZIP on your computer.
+2. Open pujarganesh16-sketch/agriscan-ai-vercel on GitHub.
+3. Upload app.py and index.html to the repository ROOT, replacing the existing files with the same names.
+4. Commit both replacements to main.
+5. Vercel should automatically build a new deployment. Do not manually redeploy an older failed deployment.
+
+Do NOT delete or replace these existing items:
+- pyproject.toml
+- vercel.json
+- agriscan_model.keras
+- class_labels.json
+
+Keep your existing Vercel environment variables. In particular, preserve VERCEL_SUPPORT_LARGE_FUNCTIONS=1 if it is already configured.
+
+The model is unchanged. This update expands the ranked model output from 5 to 8 classes and adds extra image-colour/lighting heuristics. Those metrics describe the photograph; they are not diagnosis or disease-severity measurements.

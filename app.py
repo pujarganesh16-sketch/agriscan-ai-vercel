@@ -116,8 +116,11 @@ def image_quality_report(image: Image.Image) -> dict[str, Any]:
     arr = np.asarray(thumb, dtype=np.uint8)
     r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
     green_fraction = float(((g > r * 1.04) & (g > b * 0.96) & (g > 40)).mean())
-    brightness = float(np.asarray(gray_img, dtype=np.float32).mean())
+    brightness_arr = np.asarray(gray_img, dtype=np.float32)
+    brightness = float(brightness_arr.mean())
     contrast = float(stat.stddev[0])
+    hsv = np.asarray(thumb.convert("HSV"), dtype=np.uint8)
+    saturation_mean = float(hsv[:, :, 1].astype(np.float32).mean())
     hist = np.asarray(gray_img.histogram(), dtype=np.float64)
     p = hist / max(hist.sum(), 1.0)
     p = p[p > 0]
@@ -130,7 +133,13 @@ def image_quality_report(image: Image.Image) -> dict[str, Any]:
         "sharpness_indicator": round(edge_mean, 2),
         "green_fraction": round(green_fraction, 4),
         "grayscale_entropy_bits": round(entropy, 3),
-        "note": "These are image-quality heuristics, not proof that the image contains a leaf.",
+        "mean_red": round(float(r.mean()), 1),
+        "mean_green": round(float(g.mean()), 1),
+        "mean_blue": round(float(b.mean()), 1),
+        "mean_saturation": round(saturation_mean, 1),
+        "dark_pixel_fraction": round(float((brightness_arr < 40).mean()), 4),
+        "highlight_pixel_fraction": round(float((brightness_arr > 225).mean()), 4),
+        "note": "These are image-quality and colour heuristics, not proof that the image contains a leaf or measures disease severity.",
     }
 
 
@@ -405,7 +414,7 @@ def _analyze_image(image: Image.Image, filename: str, plant_name: str, session_i
     model = _load_model()
     probs = np.asarray(model.predict(_preprocess(image), verbose=0)[0], dtype=np.float64)
     labels = _labels()
-    order = np.argsort(probs)[::-1][:5]
+    order = np.argsort(probs)[::-1][:8]
     predictions = [
         {"label": labels[int(i)], "display": pretty_label(labels[int(i)]), "probability": float(probs[int(i)])}
         for i in order
